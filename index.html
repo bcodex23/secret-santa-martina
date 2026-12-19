@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Christmas Tree — Last Christmas 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="treeCanvas" aria-label="Animated ASCII Christmas Tree"></canvas>
+
+  <!-- Exact audio track from the video -->
+  <audio id="songAudio" src="last_christmas.mp4" preload="auto" playsinline></audio>
+
+  <!-- Festive Santa Start Screen (unlocks mobile & desktop audio cleanly on tap) -->
+  <div id="santaOverlay" class="santa-overlay">
+    <div class="santa-stage">
+      <div class="speech-bubble">
+        <div class="bubble-yo">Ho Ho Ho! 🎅</div>
+        <div class="bubble-warn">Serious warning: Pressing Start may cause extreme happiness. Proceed with caution, Martina! ⚠️</div>
+        <div class="bubble-sign">— Your Secret Santa</div>
+      </div>
+
+      <!-- Animated Waving Santa Claus SVG -->
+      <svg class="santa-svg" viewBox="0 0 220 230" width="190" height="198" aria-label="Santa Claus">
+        <defs>
+          <radialGradient id="santaGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd966" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#ffd966" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="coatRed" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ef3340" />
+            <stop offset="100%" stop-color="#b81624" />
+          </linearGradient>
+          <linearGradient id="hatRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f53d4a" />
+            <stop offset="100%" stop-color="#b51422" />
+          </linearGradient>
+        </defs>
+
+        <!-- Soft holiday halo -->
+        <circle cx="110" cy="122" r="92" fill="url(#santaGlow)" />
+
+        <!-- Waving Right Arm -->
+        <g class="santa-arm">
+          <path d="M150 156 Q182 142 188 112" stroke="url(#coatRed)" stroke-width="24" stroke-linecap="round" fill="none" />
+          <circle cx="187" cy="116" r="13" fill="#ffffff" />
+          <circle cx="190" cy="103" r="11" fill="#2c7a42" />
+          <circle cx="179" cy="105" r="5" fill="#2c7a42" />
+        </g>
+
+        <!-- Left Arm -->
+        <path d="M70 156 Q44 170 46 196" stroke="url(#coatRed)" stroke-width="22" stroke-linecap="round" fill="none" />
+        <circle cx="47" cy="197" r="11" fill="#ffffff" />
+        <circle cx="47" cy="205" r="9.5" fill="#2c7a42" />
+
+        <!-- Coat / Body -->
+        <path d="M56 218 C56 154, 164 154, 164 218 Z" fill="url(#coatRed)" />
+        <!-- Coat White Vertical Trim -->
+        <rect x="103" y="160" width="14" height="58" rx="6" fill="#ffffff" />
+        <!-- Belt -->
+        <rect x="61" y="186" width="98" height="14" rx="5" fill="#1e222b" />
+        <!-- Gold Buckle -->
+        <rect x="99" y="184" width="22" height="18" rx="4" fill="#ffd24c" stroke="#c98d14" stroke-width="2" />
+        <rect x="105" y="189" width="10" height="8" rx="2" fill="#1e222b" />
+
+        <!-- Santa Hat (back) -->
+        <g class="santa-hat-tip">
+          <path d="M62 78 C66 26, 134 18, 164 56 C172 66, 178 74, 184 72 C174 88, 152 84, 146 68" fill="url(#hatRed)" />
+          <circle cx="184" cy="74" r="13" fill="#ffffff" />
+        </g>
+
+        <!-- Ears -->
+        <circle cx="67" cy="106" r="10" fill="#ffcca8" />
+        <circle cx="153" cy="106" r="10" fill="#ffcca8" />
+
+        <!-- Face -->
+        <ellipse cx="110" cy="104" rx="42" ry="38" fill="#ffd7ba" />
+
+        <!-- Fluffy Beard -->
+        <path d="M66 108
+                 C62 146, 82 174, 110 176
+                 C138 174, 158 146, 154 108
+                 C144 124, 130 128, 110 128
+                 C90 128, 76 124, 66 108 Z" fill="#ffffff" />
+
+        <!-- Rosy Cheeks -->
+        <ellipse cx="83" cy="112" rx="9" ry="5.5" fill="#ff7b8a" opacity="0.55" />
+        <ellipse cx="137" cy="112" rx="9" ry="5.5" fill="#ff7b8a" opacity="0.55" />
+
+        <!-- Twinkling Eyes -->
+        <g class="santa-eyes">
+          <circle cx="94" cy="98" r="5" fill="#1b202c" />
+          <circle cx="95.8" cy="96.2" r="1.8" fill="#ffffff" />
+          <circle cx="126" cy="98" r="5" fill="#1b202c" />
+          <circle cx="127.8" cy="96.2" r="1.8" fill="#ffffff" />
+        </g>
+
+        <!-- Eyebrows -->
+        <path d="M84 87 Q94 82 103 87" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none" />
+        <path d="M117 87 Q126 82 136 87" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none" />
+
+        <!-- Cute Red Nose -->
+        <ellipse cx="110" cy="108" rx="7.5" ry="6" fill="#eb5360" />
+        <ellipse cx="108" cy="106" rx="2.4" ry="1.6" fill="#ff9ea6" />
+
+        <!-- Mustache -->
+        <path d="M110 115 C96 108, 76 116, 74 127 C86 130, 102 126, 110 121 C118 126, 134 130, 146 127 C144 116, 124 108, 110 115 Z" fill="#f7f9fc" stroke="#e3e9f2" stroke-width="1" />
+
+        <!-- Cheerful Smile -->
+        <path d="M101 129 Q110 139 119 129" fill="#b81d2c" />
+        <path d="M104 133 Q110 138 116 133" fill="#ff7b89" />
+
+        <!-- Fluffy Hat Fur Trim -->
+        <rect x="57" y="68" width="106" height="20" rx="10" fill="#ffffff" />
+      </svg>
+
+      <button id="startBtn" class="start-btn" type="button">
+        <span class="start-play">▶</span>
+        <span>Start</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Compact 3-line live typing code box below the tree -->
+  <div id="codeBox" class="code-box hidden" dir="ltr" aria-label="christmas.py live code">
+    <div class="code-header">
+      <div class="code-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="code-title">christmas.py</span>
+    </div>
+    <div class="code-body">
+      <div id="codeViewport" class="code-viewport">
+        <div id="codeTrack" class="code-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal auto-hiding cinema controls -->
+  <div id="controlsBar" class="controls-bar" dir="ltr">
+    <button id="playPauseBtn" class="ctrl-btn" type="button" title="Play / Pause">⏸</button>
+    <button id="replayBtn" class="ctrl-btn" type="button" title="Replay">↺</button>
+    <button id="muteBtn" class="ctrl-btn" type="button" title="Mute / Unmute">🔊</button>
+  </div>
+
+  <script src="tree.js"></script>
+</body>
+</html>

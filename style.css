@@ -1,0 +1,482 @@
+:root {
+  --font-main: "JetBrains Mono", "Cascadia Mono", "Fira Code", Consolas, "Courier New", monospace;
+  --font-script: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #03050a;
+  font-family: var(--font-main);
+  color: #eef4ff;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#treeCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* =========================================================
+   SANTA CLAUS INTRO OVERLAY
+   ========================================================= */
+.santa-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(6, 13, 26, 0.35), rgba(2, 4, 10, 0.72));
+  z-index: 20;
+  transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+}
+
+.santa-overlay.hidden {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.santa-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 92vw;
+  animation: floatStage 3.2s ease-in-out infinite;
+}
+
+@keyframes floatStage {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Speech Bubble */
+.speech-bubble {
+  position: relative;
+  max-width: min(440px, 90vw);
+  padding: 16px 26px;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #141b29;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(21px, 5.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: 0.2px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.48),
+    0 0 28px rgba(255, 224, 130, 0.24);
+  animation: popBubble 0.6s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+.bubble-yo {
+  text-align: left;
+  color: #d62234;
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 700;
+}
+
+.bubble-msg,
+.bubble-warn {
+  text-align: center;
+  color: #141b29;
+  font-weight: 700;
+}
+
+.bubble-sign {
+  text-align: right;
+  margin-top: 6px;
+  color: #b81d2c;
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 700;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 12px solid #ffffff;
+}
+
+@keyframes popBubble {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Santa SVG Animations */
+.santa-svg {
+  width: clamp(160px, 46vw, 205px);
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+}
+
+.santa-arm {
+  transform-origin: 152px 154px;
+  animation: waveHand 1.15s ease-in-out infinite;
+}
+
+@keyframes waveHand {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+.santa-hat-tip {
+  transform-origin: 130px 68px;
+  animation: bobHat 2.2s ease-in-out infinite;
+}
+
+@keyframes bobHat {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+/* Festive Start Button */
+.start-btn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 175px;
+  padding: 14px 36px;
+  border: 2px solid rgba(255, 225, 135, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e82c3d 0%, #b81526 100%);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  font-family: var(--font-script);
+  cursor: pointer;
+  box-shadow:
+    0 12px 32px rgba(232, 44, 61, 0.45),
+    0 0 24px rgba(255, 210, 90, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  animation: pulseBtn 2s ease-in-out infinite;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 38px rgba(232, 44, 61, 0.58),
+    0 0 32px rgba(255, 220, 110, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.start-btn:active {
+  transform: scale(0.97);
+}
+
+.start-play {
+  font-size: 16px;
+}
+
+@keyframes pulseBtn {
+  0%, 100% {
+    box-shadow:
+      0 12px 32px rgba(232, 44, 61, 0.45),
+      0 0 22px rgba(255, 210, 90, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 14px 36px rgba(232, 44, 61, 0.62),
+      0 0 34px rgba(255, 220, 110, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* =========================================================
+   COMPACT 3-LINE LIVE CODE BOX BELOW THE TREE
+   ========================================================= */
+.code-box {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(0);
+  width: min(500px, 92vw);
+  border-radius: 13px;
+  background: rgba(15, 19, 28, 0.88);
+  border: 1px solid rgba(170, 200, 245, 0.14);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.65),
+    0 0 20px rgba(45, 150, 90, 0.08);
+  overflow: hidden;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.code-box.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(14px);
+}
+
+.code-header {
+  position: relative;
+  height: 24px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.code-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.code-dots .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.code-dots .dot.red { background: #ff5f56; }
+.code-dots .dot.yellow { background: #ffbd2e; }
+.code-dots .dot.green { background: #27c93f; }
+
+.code-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-main);
+  font-size: 11px;
+  color: rgba(215, 228, 248, 0.68);
+  letter-spacing: 0.2px;
+}
+
+.code-body {
+  padding: 8px 12px;
+}
+
+.code-viewport {
+  height: 60px; /* Strictly 3 lines (3 * 20px) with zero peeking */
+  overflow: hidden;
+  font-family: var(--font-main);
+  font-size: clamp(9.5px, 2.65vw, 12.5px);
+  line-height: 20px;
+}
+
+@media (max-width: 480px) {
+  .code-box {
+    width: 94vw;
+    border-radius: 12px;
+  }
+
+  .code-body {
+    padding: 7px 10px;
+  }
+
+  .code-viewport {
+    height: 54px; /* Strictly 3 lines (3 * 18px) on compact mobile screens */
+    font-size: clamp(8.6px, 2.42vw, 10.5px);
+    line-height: 18px;
+  }
+
+  .code-line {
+    height: 18px !important;
+  }
+
+  .line-num {
+    width: 18px;
+    margin-right: 7px;
+    font-size: 9.5px;
+  }
+
+  .speech-bubble {
+    padding: 14px 18px;
+    font-size: clamp(19px, 5.2vw, 23px);
+  }
+
+  .santa-svg {
+    width: clamp(148px, 42vw, 185px);
+  }
+
+  .start-btn {
+    padding: 12px 32px;
+    font-size: 24px;
+  }
+}
+
+.code-track {
+  will-change: transform;
+  transform: translateY(0px);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.code-line {
+  display: flex;
+  align-items: baseline;
+  white-space: pre;
+  overflow: hidden;
+  height: 20px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.28s ease-out, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.code-line.shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.line-num {
+  width: 22px;
+  flex-shrink: 0;
+  text-align: right;
+  margin-right: 10px;
+  color: rgba(155, 175, 210, 0.35);
+  font-size: 11px;
+}
+
+.line-text {
+  color: #dbe6f7;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* Syntax highlight tokens (matching the video's theme) */
+.tok-kw { color: #c792ea; }
+.tok-fn { color: #82aaff; }
+.tok-const { color: #ffcb6b; }
+.tok-num { color: #f78c6c; }
+.tok-str { color: #c3e88d; }
+.tok-op { color: #89ddff; }
+
+.code-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: #ffd666;
+  box-shadow: 0 0 8px rgba(255, 214, 102, 0.8);
+  animation: blinkCursor 0.8s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* =========================================================
+   AUTO-HIDING CINEMA CONTROLS (Top bar so it never blocks the code box)
+   ========================================================= */
+.controls-bar {
+  position: fixed;
+  left: 50%;
+  top: max(14px, env(safe-area-inset-top));
+  transform: translateX(-50%) translateY(-14px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(9, 15, 27, 0.78);
+  border: 1px solid rgba(180, 215, 255, 0.14);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 15;
+}
+
+.controls-bar.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef5ff;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
+}
+
+.progress-track {
+  width: min(220px, 34vw);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #32c266, #ffd666);
+  transition: width 0.08s linear;
+}
+
+.time-label {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(220, 235, 255, 0.78);
+  min-width: 72px;
+  text-align: center;
+}
